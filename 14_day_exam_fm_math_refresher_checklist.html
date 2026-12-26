@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Day Exam FM Math Refresher Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth checkbox & transition refinements */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .math-var {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+    }
+    .math-sym {
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+    .checkbox-pop {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .checkbox-pop:active {
+      transform: scale(0.9);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Header Card -->
+    <header class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-5 sm:p-7 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-medium mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>45–60 min/day &bull; TI-30XS / BA II Plus</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            14-Day Exam FM Math Refresher
+          </h1>
+          <p class="text-sm text-slate-500 mt-1">
+            Refresh Stages 1 &amp; 2 (Algebra, Logarithms, Series &amp; Light Calc I) before starting Time Value of Money.
+          </p>
+        </div>
+
+        <!-- Reset Progress Control (Inline Confirmation) -->
+        <div class="flex items-center shrink-0">
+          <div id="reset-default">
+            <button
+              type="button"
+              onclick="showResetConfirm()"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-xl transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Reset Progress
+            </button>
+          </div>
+          <div id="reset-confirm" class="hidden flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-medium text-rose-700">Reset all days?</span>
+            <button
+              type="button"
+              onclick="confirmReset()"
+              class="px-2.5 py-1 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors"
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              onclick="cancelReset()"
+              class="px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-6">
+        <div class="flex items-baseline justify-between mb-2">
+          <span id="overall-count" class="text-sm font-semibold text-slate-800">0 / 14 Days Completed</span>
+          <span id="overall-percent" class="text-sm font-bold text-indigo-600">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div
+            id="overall-bar"
+            class="h-full bg-indigo-600 rounded-full transition-all duration-500 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Compact Week 1 & Week 2 Progress Indicators -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
+        <!-- Week 1 Progress -->
+        <div class="bg-slate-50/80 border border-slate-200/60 rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-700">Week 1 &middot; Stage 1</span>
+            <span id="week1-count" class="font-medium text-slate-500">0 / 7</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div
+              id="week1-bar"
+              class="h-full bg-emerald-500 rounded-full transition-all duration-500 ease-out"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Week 2 Progress -->
+        <div class="bg-slate-50/80 border border-slate-200/60 rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-700">Week 2 &middot; Stage 2 + FM Calc</span>
+            <span id="week2-count" class="font-medium text-slate-500">0 / 7</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div
+              id="week2-bar"
+              class="h-full bg-violet-500 rounded-full transition-all duration-500 ease-out"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary View Switcher (Checklist vs One-Page Error Log) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
+        <button
+          id="tab-checklist"
+          type="button"
+          onclick="switchView('checklist')"
+          class="px-4 py-2 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm"
+        >
+          14-Day Checklist
+        </button>
+        <button
+          id="tab-errorlog"
+          type="button"
+          onclick="switchView('errorlog')"
+          class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900"
+        >
+          <span>One-Page Error Log</span>
+          <span id="error-badge" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-300/80 text-slate-700">0</span>
+        </button>
+      </div>
+
+      <!-- Filter Pills (Visible only on Checklist view) -->
+      <div id="filter-bar" class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-900 text-white transition-colors">All Days</button>
+        <button type="button" data-filter="week1" onclick="setFilter('week1')" class="filter-pill px-3 py-1.5 text-xs font-medium rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Week 1</button>
+        <button type="button" data-filter="week2" onclick="setFilter('week2')" class="filter-pill px-3 py-1.5 text-xs font-medium rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Week 2</button>
+        <button type="button" data-filter="remaining" onclick="setFilter('remaining')" class="filter-pill px-3 py-1.5 text-xs font-medium rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Remaining</button>
+        <button type="button" data-filter="completed" onclick="setFilter('completed')" class="filter-pill px-3 py-1.5 text-xs font-medium rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Completed</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: 14-DAY CHECKLIST -->
+    <main id="view-checklist" class="space-y-6">
+      <!-- Dynamic sections rendered by JS -->
+      <div id="checklist-container" class="space-y-6"></div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-filter-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
+        <p class="text-slate-600 font-medium text-sm">No days match this filter.</p>
+        <button type="button" onclick="setFilter('all')" class="mt-3 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+          Show all 14 days
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 2: ONE-PAGE ERROR LOG -->
+    <section id="view-errorlog" class="hidden">
+      <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">One-Page Error Log</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Track repeated algebra, sign, or formula slips. Check them off once they feel automatic.
+            </p>
+          </div>
+          <span id="error-summary" class="text-xs font-medium text-slate-500">0 active &middot; 0 mastered</span>
+        </div>
+
+        <!-- Add Error Form -->
+        <form id="error-form" onsubmit="addErrorItem(event)" class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="error-input"
+            type="text"
+            required
+            placeholder="e.g., Dropped parentheses around negative exponent (1+i)⁻ⁿ..."
+            class="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition-all"
+          />
+          <select
+            id="error-category"
+            class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+          >
+            <option value="Algebra / Sign">Algebra / Sign</option>
+            <option value="Exponents / Logs">Exponents / Logs</option>
+            <option value="Series">Series</option>
+            <option value="Calculus">Calculus</option>
+            <option value="Calculator">Calculator</option>
+          </select>
+          <button
+            type="submit"
+            class="px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shrink-0"
+          >
+            Add Mistake
+          </button>
+        </form>
+
+        <!-- Error List -->
+        <div id="error-list" class="mt-5 space-y-2.5"></div>
+
+        <!-- Empty Error State -->
+        <div id="error-empty" class="mt-6 py-8 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+          <p class="text-sm font-medium text-slate-600">Your error log is clean!</p>
+          <p class="text-xs text-slate-400 mt-1">Log any recurring sign error, misaligned first term, or formula slip here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-slate-400">
+      Progress, notes, and error log are saved automatically in your browser.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATIC SCHEDULE DATA (Crisp HTML Math Formatting, No Raw LaTeX)
+    // =========================================================================
+    const SCHEDULE_SECTIONS = [
+      {
+        id: 'week1',
+        title: 'Week 1: Algebra, Exponents & Logarithms',
+        subtitle: 'Stage 1',
+        accent: 'emerald',
+        days: [
+          {
+            day: 1,
+            focus: 'Equation Rearranging &amp; Fractions',
+            goal: 'Isolate target variables inside complex fractions and multi-term equations without sign errors',
+            fm: 'Equations of value'
+          },
+          {
+            day: 2,
+            focus: 'Quadratics &amp; Linear Systems',
+            goal: 'Solve 10 quadratic equations (factoring + quadratic formula) and 5 two-variable linear systems',
+            fm: 'Solving for unknown rates (<span class="math-var">i</span>) or cash flows (<span class="math-var">X</span>)'
+          },
+          {
+            day: 3,
+            focus: 'Exponent Rules &amp; Negative Powers',
+            goal: 'Simplify expressions with fractional and negative exponents like (1 + <span class="math-var">i</span>)<sup>&minus;<span class="math-var">n</span></sup> and (1 + <span class="math-var">i</span>)<sup>1/12</sup>',
+            fm: 'Discount factors (<span class="math-var">v</span><sup><span class="math-var">n</span></sup>) and nominal rate conversions'
+          },
+          {
+            day: 4,
+            focus: 'Logarithms &amp; Natural Log (ln)',
+            goal: 'Apply product, quotient, and power log rules; convert between <span class="math-var">e</span><sup><span class="math-var">x</span></sup> and ln <span class="math-var">x</span> cleanly',
+            fm: 'Continuous compounding (<span class="math-var">e</span><sup>&delta;<span class="math-var">t</span></sup>)'
+          },
+          {
+            day: 5,
+            focus: 'Solving for Time (<span class="math-var">n</span>) &amp; Rate (<span class="math-var">i</span>)',
+            goal: 'Solve 12 equations of the form (1 + <span class="math-var">i</span>)<sup><span class="math-var">n</span></sup> = <span class="math-var">k</span> for <span class="math-var">n</span> (using logs) and for <span class="math-var">i</span> (using roots)',
+            fm: 'Finding loan terms and yield rates'
+          },
+          {
+            day: 6,
+            focus: 'Mixed Speed Drill',
+            goal: 'Complete 15 timed mixed problems (aim for under 2 minutes each) with zero algebraic slips',
+            fm: 'Building exam-pace accuracy'
+          },
+          {
+            day: 7,
+            focus: 'Light Review &amp; Rest',
+            goal: 'Redo every problem missed on Days 1&ndash;6; stop once they feel automatic',
+            fm: 'Consolidating Stage 1'
+          }
+        ]
+      },
+      {
+        id: 'week2',
+        title: 'Week 2: Series & Light Calculus I',
+        subtitle: 'Stage 2 + FM Calculus',
+        accent: 'violet',
+        days: [
+          {
+            day: 8,
+            focus: 'Sigma Notation &amp; Arithmetic Sums',
+            goal: 'Read &Sigma; notation, shift index bounds (e.g., <span class="math-var">k</span> = 0 vs. <span class="math-var">k</span> = 1), and sum arithmetic progressions',
+            fm: 'Reading annuity notation and linear cash flows'
+          },
+          {
+            day: 9,
+            focus: 'Finite Geometric Series',
+            goal: 'Derive and apply &Sigma; (from <span class="math-var">k</span> = 0 to <span class="math-var">n</span> &minus; 1) of <span class="math-var">a</span>&middot;<span class="math-var">r</span><sup><span class="math-var">k</span></sup> = <span class="math-var">a</span>(1 &minus; <span class="math-var">r</span><sup><span class="math-var">n</span></sup>)/(1 &minus; <span class="math-var">r</span>) across 12 problems with fractional ratios <span class="math-var">r</span>',
+            fm: 'Core engine behind level annuities (<span class="math-var">a</span><sub><span class="math-var">n</span></sub>, <span class="math-var">s</span><sub><span class="math-var">n</span></sub>)'
+          },
+          {
+            day: 10,
+            focus: 'Infinite Geometric Series',
+            goal: 'Sum infinite series using <span class="math-var">a</span>/(1 &minus; <span class="math-var">r</span>) (for |<span class="math-var">r</span>| &lt; 1), including delayed-start series',
+            fm: 'Perpetuities and preferred stock pricing'
+          },
+          {
+            day: 11,
+            focus: 'Arithmetic-Geometric Sums',
+            goal: 'Practice the &ldquo;multiply by <span class="math-var">r</span> and subtract&rdquo; trick on sums like 1<span class="math-var">v</span> + 2<span class="math-var">v</span><sup>2</sup> + &hellip; + <span class="math-var">nv</span><sup><span class="math-var">n</span></sup>',
+            fm: 'Increasing and decreasing annuities'
+          },
+          {
+            day: 12,
+            focus: 'Basic Derivatives (Calc I)',
+            goal: 'Differentiate polynomials, (1 + <span class="math-var">i</span>)<sup>&minus;<span class="math-var">n</span></sup>, <span class="math-var">e</span><sup><span class="math-var">kt</span></sup>, and ln(<span class="math-var">f</span>(<span class="math-var">t</span>)) using chain, product, and quotient rules',
+            fm: 'Macaulay/modified duration and convexity'
+          },
+          {
+            day: 13,
+            focus: 'Basic Definite Integrals (Calc I)',
+            goal: 'Evaluate straightforward single integrals &int;<sub><span class="math-var">a</span></sub><sup><span class="math-var">b</span></sup> <span class="math-var">f</span>(<span class="math-var">t</span>) d<span class="math-var">t</span>, including <span class="math-var">e</span><sup><span class="math-var">kt</span></sup> and basic <span class="math-var">u</span>-substitution',
+            fm: 'Force of interest (&delta;<sub><span class="math-var">t</span></sub>) and continuous cash flows'
+          },
+          {
+            day: 14,
+            focus: 'Readiness Check &amp; Pivot',
+            goal: 'Take a 10-question timed mixed quiz covering all 13 days; review any weak spots and start FM Time Value of Money tomorrow',
+            fm: 'Full launch into Exam FM'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'exam_fm_14day_refresher_v1';
+
+    let state = {
+      completed: {},     // { 1: true, 2: false, ... }
+      notes: {},         // { 1: "Need to review negative exponents", ... }
+      collapsed: {},     // { week1: false, week2: false }
+      openNotes: {},     // { 1: true } (UI only, not strictly needed in storage)
+      errorLog: [],      // [{ id, text, category, fixed }]
+      filter: 'all',     // 'all' | 'week1' | 'week2' | 'remaining' | 'completed'
+      view: 'checklist'  // 'checklist' | 'errorlog'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.completed = parsed.completed || {};
+          state.notes = parsed.notes || {};
+          state.collapsed = parsed.collapsed || {};
+          state.errorLog = Array.isArray(parsed.errorLog) ? parsed.errorLog : [];
+        }
+      } catch (e) {
+        console.error('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          completed: state.completed,
+          notes: state.notes,
+          collapsed: state.collapsed,
+          errorLog: state.errorLog
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.error('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDERING LOGIC
+    // =========================================================================
+    function updateProgressUI() {
+      let totalDone = 0;
+      let w1Done = 0;
+      let w2Done = 0;
+
+      for (let d = 1; d <= 14; d++) {
+        if (state.completed[d]) {
+          totalDone++;
+          if (d <= 7) w1Done++;
+          else w2Done++;
+        }
+      }
+
+      const overallPct = Math.round((totalDone / 14) * 100);
+      const w1Pct = Math.round((w1Done / 7) * 100);
+      const w2Pct = Math.round((w2Done / 7) * 100);
+
+      document.getElementById('overall-count').textContent = `${totalDone} / 14 Days Completed`;
+      document.getElementById('overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('overall-bar').style.width = `${overallPct}%`;
+
+      document.getElementById('week1-count').textContent = `${w1Done} / 7`;
+      document.getElementById('week1-bar').style.width = `${w1Pct}%`;
+
+      document.getElementById('week2-count').textContent = `${w2Done} / 7`;
+      document.getElementById('week2-bar').style.width = `${w2Pct}%`;
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const emptyState = document.getElementById('empty-filter-state');
+      let html = '';
+      let totalVisibleDays = 0;
+
+      SCHEDULE_SECTIONS.forEach((section) => {
+        // Filter by week if applicable
+        if (state.filter === 'week1' && section.id !== 'week1') return;
+        if (state.filter === 'week2' && section.id !== 'week2') return;
+
+        // Filter days inside section
+        const filteredDays = section.days.filter((item) => {
+          const isDone = !!state.completed[item.day];
+          if (state.filter === 'remaining') return !isDone;
+          if (state.filter === 'completed') return isDone;
+          return true;
+        });
+
+        if (filteredDays.length === 0) return;
+        totalVisibleDays += filteredDays.length;
+
+        const isCollapsed = !!state.collapsed[section.id];
+        const sectionDoneCount = section.days.filter((d) => !!state.completed[d.day]).length;
+        const badgeColor =
+          section.accent === 'emerald'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
+            : 'bg-violet-50 text-violet-700 border-violet-200/70';
+
+        html += `
+          <section class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+            <!-- Collapsible Section Header -->
+            <button
+              type="button"
+              onclick="toggleSection('${section.id}')"
+              class="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-slate-50/80 transition-colors"
+              aria-expanded="${!isCollapsed}"
+            >
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">${section.title}</h2>
+                <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${badgeColor}">${section.subtitle}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs font-semibold text-slate-500">${sectionDoneCount}/7 done</span>
+                <svg
+                  class="w-5 h-5 text-slate-400 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : 'rotate-0'}"
+                  fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Days List -->
+            <div class="${isCollapsed ? 'hidden' : 'block'} divide-y divide-slate-100 border-t border-slate-100">
+              ${filteredDays.map((item) => renderDayCard(item)).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (totalVisibleDays === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    function renderDayCard(item) {
+      const isDone = !!state.completed[item.day];
+      const noteText = state.notes[item.day] || '';
+      const hasNote = noteText.trim().length > 0;
+      const isNoteOpen = !!state.openNotes[item.day];
+
+      return `
+        <div class="p-4 sm:p-5 transition-colors duration-200 ${isDone ? 'bg-slate-50/70' : 'bg-white hover:bg-slate-50/40'}">
+          <div class="flex items-start gap-3.5 sm:gap-4">
+            <!-- Large Satisfying Checkbox -->
+            <button
+              type="button"
+              onclick="toggleDay(${item.day})"
+              aria-label="Mark Day ${item.day} as ${isDone ? 'incomplete' : 'complete'}"
+              class="checkbox-pop mt-0.5 w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
+                isDone
+                  ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                  : 'bg-white border-slate-300 hover:border-indigo-400 text-transparent'
+              }"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+
+            <!-- Card Body -->
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold tracking-wide uppercase ${
+                    isDone ? 'bg-slate-200/80 text-slate-500' : 'bg-slate-900 text-white'
+                  }">
+                    Day ${item.day}
+                  </span>
+                  <h3 class="text-sm sm:text-base font-semibold transition-colors ${
+                    isDone ? 'line-through text-slate-400' : 'text-slate-900'
+                  }">
+                    ${item.focus}
+                  </h3>
+                </div>
+
+                <!-- Note Toggle Button -->
+                <button
+                  type="button"
+                  onclick="toggleNote(${item.day})"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    hasNote
+                      ? 'bg-amber-50 text-amber-700 border border-amber-200/80 hover:bg-amber-100/70'
+                      : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  <span>${hasNote ? 'Note' : 'Add Note'}</span>
+                </button>
+              </div>
+
+              <!-- Concrete Practice Goal -->
+              <p class="mt-2 text-sm leading-relaxed transition-colors ${
+                isDone ? 'text-slate-400' : 'text-slate-600'
+              }">
+                ${item.goal}
+              </p>
+
+              <!-- FM Connection Pill -->
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                  isDone
+                    ? 'bg-slate-100 text-slate-400 border-slate-200/70'
+                    : 'bg-indigo-50/70 text-indigo-700 border-indigo-100'
+                }">
+                  <span class="font-semibold">FM Connection:</span>
+                  <span>${item.fm}</span>
+                </span>
+              </div>
+
+              <!-- Collapsible Personal Note Area -->
+              <div class="${isNoteOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-slate-100">
+                <label for="note-day-${item.day}" class="block text-xs font-medium text-slate-500 mb-1.5">
+                  Personal reflection / key takeaway for Day ${item.day}
+                </label>
+                <textarea
+                  id="note-day-${item.day}"
+                  rows="2"
+                  oninput="saveNote(${item.day}, this.value)"
+                  placeholder="Jot down tricky problems, timing notes, or formulas to revisit..."
+                  class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition-all resize-y"
+                >${escapeHTML(noteText)}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderErrorLog() {
+      const listEl = document.getElementById('error-list');
+      const emptyEl = document.getElementById('error-empty');
+      const badgeEl = document.getElementById('error-badge');
+      const summaryEl = document.getElementById('error-summary');
+
+      const activeCount = state.errorLog.filter((e) => !e.fixed).length;
+      const fixedCount = state.errorLog.length - activeCount;
+
+      badgeEl.textContent = activeCount;
+      summaryEl.textContent = `${activeCount} active \u00B7 ${fixedCount} mastered`;
+
+      if (state.errorLog.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = state.errorLog
+        .map((item) => {
+          return `
+            <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl border transition-colors ${
+              item.fixed
+                ? 'bg-slate-50 border-slate-200/60'
+                : 'bg-white border-slate-200 hover:border-slate-300'
+            }">
+              <div class="flex items-start gap-3 min-w-0">
+                <button
+                  type="button"
+                  onclick="toggleErrorFixed('${item.id}')"
+                  aria-label="Toggle mastered status"
+                  class="checkbox-pop mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                    item.fixed
+                      ? 'bg-emerald-500 border-emerald-500 text-white'
+                      : 'bg-white border-slate-300 hover:border-emerald-400 text-transparent'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+                <div class="min-w-0">
+                  <p class="text-sm leading-snug break-words ${
+                    item.fixed ? 'line-through text-slate-400' : 'text-slate-800 font-medium'
+                  }">
+                    ${escapeHTML(item.text)}
+                  </p>
+                  <span class="inline-block mt-1.5 px-2 py-0.5 text-[11px] font-medium rounded-md ${
+                    item.fixed
+                      ? 'bg-slate-200/70 text-slate-400'
+                      : 'bg-slate-100 text-slate-600'
+                  }">
+                    ${escapeHTML(item.category)}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="deleteErrorItem('${item.id}')"
+                aria-label="Delete error entry"
+                class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 4. INTERACTION HANDLERS
+    // =========================================================================
+    function toggleDay(dayNum) {
+      state.completed[dayNum] = !state.completed[dayNum];
+      saveState();
+      updateProgressUI();
+      renderChecklist();
+    }
+
+    function toggleSection(sectionId) {
+      state.collapsed[sectionId] = !state.collapsed[sectionId];
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleNote(dayNum) {
+      state.openNotes[dayNum] = !state.openNotes[dayNum];
+      renderChecklist();
+      if (state.openNotes[dayNum]) {
+        const textarea = document.getElementById(`note-day-${dayNum}`);
+        if (textarea) textarea.focus();
+      }
+    }
+
+    function saveNote(dayNum, value) {
+      state.notes[dayNum] = value;
+      saveState();
+    }
+
+    function setFilter(filterName) {
+      state.filter = filterName;
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === filterName;
+        if (isActive) {
+          btn.className = 'filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-900 text-white transition-colors';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 text-xs font-medium rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors';
+        }
+      });
+      renderChecklist();
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      const checklistEl = document.getElementById('view-checklist');
+      const errorLogEl = document.getElementById('view-errorlog');
+      const filterBar = document.getElementById('filter-bar');
+      const tabChecklist = document.getElementById('tab-checklist');
+      const tabErrorLog = document.getElementById('tab-errorlog');
+
+      if (viewName === 'checklist') {
+        checklistEl.classList.remove('hidden');
+        errorLogEl.classList.add('hidden');
+        filterBar.classList.remove('hidden');
+        tabChecklist.className = 'px-4 py-2 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm';
+        tabErrorLog.className = 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        checklistEl.classList.add('hidden');
+        errorLogEl.classList.remove('hidden');
+        filterBar.classList.add('hidden');
+        tabChecklist.className = 'px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900';
+        tabErrorLog.className = 'inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm';
+      }
+    }
+
+    // Inline Reset Confirmation
+    function showResetConfirm() {
+      document.getElementById('reset-default').classList.add('hidden');
+      document.getElementById('reset-confirm').classList.remove('hidden');
+    }
+
+    function cancelReset() {
+      document.getElementById('reset-confirm').classList.add('hidden');
+      document.getElementById('reset-default').classList.remove('hidden');
+    }
+
+    function confirmReset() {
+      state.completed = {};
+      saveState();
+      updateProgressUI();
+      renderChecklist();
+      cancelReset();
+    }
+
+    // Error Log Handlers
+    function addErrorItem(event) {
+      event.preventDefault();
+      const input = document.getElementById('error-input');
+      const category = document.getElementById('error-category').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.errorLog.unshift({
+        id: 'err_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        category,
+        fixed: false
+      });
+      input.value = '';
+      saveState();
+      renderErrorLog();
+    }
+
+    function toggleErrorFixed(id) {
+      const target = state.errorLog.find((e) => e.id === id);
+      if (target) {
+        target.fixed = !target.fixed;
+        saveState();
+        renderErrorLog();
+      }
+    }
+
+    function deleteErrorItem(id) {
+      state.errorLog = state.errorLog.filter((e) => e.id !== id);
+      saveState();
+      renderErrorLog();
+    }
+
+    // =========================================================================
+    // 5. INITIALIZE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateProgressUI();
+      renderChecklist();
+      renderErrorLog();
+    });
+  </script>
+</body>
+</html>
